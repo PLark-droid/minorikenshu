@@ -1,0 +1,549 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Lark オンボーディング研修 - 12時間完全カリキュラム</title>
+<style>
+:root {
+  --primary: #3370FF;
+  --primary-light: #EBF1FF;
+  --primary-dark: #1A56DB;
+  --accent: #00B578;
+  --accent-light: #E6F9F1;
+  --warning: #FF7D00;
+  --warning-light: #FFF4E6;
+  --danger: #F53F3F;
+  --danger-light: #FFF0F0;
+  --text: #1F2329;
+  --text-secondary: #646A73;
+  --bg: #FFFFFF;
+  --bg-section: #F7F8FA;
+  --border: #DEE0E3;
+  --shadow: 0 2px 8px rgba(31,35,41,0.08);
+  --radius: 12px;
+}
+* { margin:0; padding:0; box-sizing:border-box; }
+body {
+  font-family:"Hiragino Sans","Hiragino Kaku Gothic ProN","Noto Sans JP","Yu Gothic",sans-serif;
+  color:var(--text); background:var(--bg); line-height:1.8; font-size:15px;
+  -webkit-font-smoothing:antialiased;
+}
+.cover {
+  min-height:100vh; background:linear-gradient(135deg,#1A56DB 0%,#3370FF 40%,#00B578 100%);
+  display:flex; flex-direction:column; justify-content:center; align-items:center;
+  text-align:center; padding:40px 24px; color:#fff; position:relative; overflow:hidden;
+}
+.cover::before {
+  content:''; position:absolute; top:-50%; left:-50%; width:200%; height:200%;
+  background:radial-gradient(circle at 30% 40%,rgba(255,255,255,0.08) 0%,transparent 50%),
+  radial-gradient(circle at 70% 60%,rgba(255,255,255,0.05) 0%,transparent 40%);
+  pointer-events:none;
+}
+.cover-badge {
+  background:rgba(255,255,255,0.15); backdrop-filter:blur(10px);
+  border:1px solid rgba(255,255,255,0.2); border-radius:100px;
+  padding:8px 24px; font-size:14px; font-weight:500; letter-spacing:0.05em;
+  margin-bottom:32px; position:relative;
+}
+.cover h1 { font-size:clamp(32px,6vw,56px); font-weight:800; line-height:1.3; margin-bottom:16px; position:relative; }
+.cover-sub { font-size:clamp(16px,3vw,22px); font-weight:400; opacity:0.9; margin-bottom:40px; position:relative; }
+.cover-meta { display:flex; gap:32px; flex-wrap:wrap; justify-content:center; position:relative; }
+.cover-meta-item {
+  background:rgba(255,255,255,0.12); backdrop-filter:blur(10px);
+  border:1px solid rgba(255,255,255,0.15); border-radius:12px;
+  padding:16px 24px; min-width:140px;
+}
+.cover-meta-label { font-size:12px; opacity:0.7; text-transform:uppercase; letter-spacing:0.08em; }
+.cover-meta-value { font-size:20px; font-weight:700; margin-top:4px; }
+.container { max-width:960px; margin:0 auto; padding:0 24px; }
+.toc-section { padding:60px 0; background:var(--bg-section); }
+.toc-title { font-size:28px; font-weight:700; text-align:center; margin-bottom:40px; }
+.toc-grid { display:grid; grid-template-columns:1fr; gap:16px; }
+.toc-day { background:#fff; border-radius:var(--radius); box-shadow:var(--shadow); overflow:hidden; }
+.toc-day-header { padding:20px 24px; font-weight:700; font-size:18px; display:flex; align-items:center; gap:12px; }
+.toc-day-header .dn { background:var(--primary); color:#fff; width:36px; height:36px; border-radius:10px; display:flex; align-items:center; justify-content:center; font-size:14px; font-weight:800; flex-shrink:0; }
+.toc-sessions { padding:0 24px 20px; }
+.toc-si { padding:10px 0; border-bottom:1px solid var(--border); display:flex; justify-content:space-between; align-items:center; gap:12px; }
+.toc-si:last-child { border-bottom:none; }
+.toc-sn { font-size:14px; }
+.toc-st { font-size:13px; color:var(--text-secondary); white-space:nowrap; flex-shrink:0; }
+.sh { padding:60px 0 40px; border-bottom:3px solid var(--primary); margin-bottom:40px; }
+.stag { display:inline-flex; align-items:center; gap:8px; background:var(--primary-light); color:var(--primary); font-size:13px; font-weight:700; padding:6px 16px; border-radius:100px; margin-bottom:16px; letter-spacing:0.03em; }
+.stitle { font-size:clamp(24px,4vw,36px); font-weight:800; line-height:1.3; margin-bottom:12px; }
+.sdesc { font-size:16px; color:var(--text-secondary); line-height:1.7; }
+.smbar { display:flex; gap:24px; flex-wrap:wrap; margin-top:20px; padding-top:20px; border-top:1px solid var(--border); }
+.smchip { display:flex; align-items:center; gap:6px; font-size:13px; color:var(--text-secondary); }
+.cs { padding-bottom:60px; }
+h2.sec { font-size:22px; font-weight:700; margin:48px 0 20px; padding-bottom:12px; border-bottom:2px solid var(--border); display:flex; align-items:center; gap:10px; }
+h3.sub { font-size:18px; font-weight:700; margin:32px 0 16px; }
+p { margin-bottom:16px; line-height:1.8; }
+.ib { border-radius:var(--radius); padding:20px 24px; margin:24px 0; position:relative; }
+.ibt { font-weight:700; font-size:14px; margin-bottom:8px; display:flex; align-items:center; gap:8px; }
+.ibc { font-size:14px; line-height:1.7; }
+.ibc ul { margin:8px 0; padding-left:20px; }
+.ibc li { margin-bottom:6px; }
+.bg { background:linear-gradient(135deg,#EBF1FF,#F0F5FF); border-left:4px solid var(--primary); }
+.bg .ibt { color:var(--primary); }
+.bd { background:#F7F8FA; border-left:4px solid #8F959E; }
+.bd .ibt { color:#4E5969; }
+.bt { background:linear-gradient(135deg,#E6F9F1,#F0FBF6); border-left:4px solid var(--accent); }
+.bt .ibt { color:#00874B; }
+.be { background:#F7F8FA; border:1px solid var(--border); border-left:4px solid var(--primary); }
+.be .ibt { color:var(--primary); }
+.bw { background:linear-gradient(135deg,#FFF4E6,#FFF8F0); border-left:4px solid var(--warning); }
+.bw .ibt { color:#D46B08; }
+.bwn { background:linear-gradient(135deg,#FFF0F0,#FFF5F5); border-left:4px solid var(--danger); }
+.bwn .ibt { color:var(--danger); }
+.bs { background:linear-gradient(135deg,#F0F5FF,#EBF1FF); border:2px solid var(--primary); }
+.bs .ibt { color:var(--primary-dark); }
+.bp { background:#F7F8FA; border-left:4px solid #722ED1; }
+.bp .ibt { color:#722ED1; }
+.bn { background:linear-gradient(135deg,#E6F9F1,#EBF1FF); border:2px dashed var(--accent); }
+.bn .ibt { color:#00874B; }
+.bsc { background:linear-gradient(135deg,#F5F0FF,#FAF7FF); border-left:4px solid #722ED1; }
+.bsc .ibt { color:#722ED1; }
+.ws { background:#fff; border:2px solid var(--warning); border-radius:var(--radius); margin:32px 0; overflow:hidden; }
+.wsh { background:linear-gradient(135deg,var(--warning),#FF9A2E); color:#fff; padding:16px 24px; display:flex; align-items:center; gap:10px; font-weight:700; font-size:16px; }
+.wsb { padding:24px; }
+.wsg { background:var(--warning-light); border-radius:8px; padding:12px 16px; margin-bottom:20px; font-size:14px; }
+.wsg strong { color:var(--warning); }
+.sl { counter-reset:step; list-style:none; padding:0; }
+.sl li { counter-increment:step; padding:12px 0 12px 48px; position:relative; border-bottom:1px solid #F2F3F5; font-size:14px; line-height:1.7; }
+.sl li:last-child { border-bottom:none; }
+.sl li::before { content:counter(step); position:absolute; left:0; top:12px; width:32px; height:32px; background:var(--primary); color:#fff; border-radius:50%; display:flex; align-items:center; justify-content:center; font-weight:700; font-size:14px; }
+.ss { margin-top:8px; padding-left:16px; border-left:2px solid var(--border); }
+.ss p { font-size:13px; color:var(--text-secondary); margin-bottom:4px; }
+.scb { background:#fff; border:1px solid var(--border); border-radius:var(--radius); margin:32px 0; overflow:hidden; box-shadow:var(--shadow); }
+.sch { background:linear-gradient(135deg,#722ED1,#9254DE); color:#fff; padding:16px 24px; font-weight:700; font-size:15px; display:flex; align-items:center; gap:10px; }
+.scbb { padding:24px; }
+.scs { background:#FAF7FF; border-radius:8px; padding:16px; margin-bottom:20px; font-size:14px; line-height:1.7; border-left:3px solid #722ED1; }
+.dd { background:linear-gradient(135deg,#1A56DB,#3370FF); color:#fff; padding:48px 24px; text-align:center; }
+.dd h2 { font-size:32px; font-weight:800; margin-bottom:8px; }
+.dd p { font-size:16px; opacity:0.85; margin-bottom:0; }
+.hw { background:linear-gradient(135deg,#FFF4E6,#FFF8F0); border:2px solid var(--warning); border-radius:var(--radius); padding:24px; margin:32px 0; }
+.hwt { font-weight:700; font-size:16px; color:var(--warning); margin-bottom:12px; display:flex; align-items:center; gap:8px; }
+.cl { list-style:none; padding:0; margin:16px 0; }
+.cl li { padding:8px 0 8px 32px; position:relative; font-size:14px; }
+.cl li::before { content:'☐'; position:absolute; left:0; font-size:18px; color:var(--primary); }
+.pb { height:2px; background:linear-gradient(to right,transparent,var(--border),transparent); margin:60px 0; }
+.daycomp { background:linear-gradient(135deg,#E6F9F1,#EBF1FF); border:2px solid var(--accent); border-radius:var(--radius); padding:20px 24px; margin:24px 0; }
+.daycomp .ibt { color:var(--accent); font-size:18px; }
+@media(max-width:640px){
+  .cover-meta{flex-direction:column;align-items:center;}
+  .smbar{flex-direction:column;gap:8px;}
+}
+@media print {
+  .cover{min-height:auto;padding:80px 40px;}
+  .dd{page-break-before:always;}
+  .sh{page-break-before:always;}
+  .ws,.scb{break-inside:avoid;}
+}
+</style>
+</head>
+<body>
+
+<div class="cover">
+<div class="cover-badge">📘 Lark Training Program</div>
+<h1>Lark オンボーディング研修</h1>
+<p class="cover-sub">業務シナリオで学ぶ、今日から使えるオールインワンワークスペース</p>
+<div class="cover-meta">
+<div class="cover-meta-item"><div class="cover-meta-label">Total Hours</div><div class="cover-meta-value">12時間</div></div>
+<div class="cover-meta-item"><div class="cover-meta-label">Sessions</div><div class="cover-meta-value">3日間 × 4h</div></div>
+<div class="cover-meta-item"><div class="cover-meta-label">Style</div><div class="cover-meta-value">ハンズオン</div></div>
+<div class="cover-meta-item"><div class="cover-meta-label">Level</div><div class="cover-meta-value">初級〜中級</div></div>
+</div></div>
+
+<div class="toc-section"><div class="container">
+<h2 class="toc-title">📋 カリキュラム全体像</h2>
+<div class="ib bg"><div class="ibt">🎯 この研修のゴール</div><div class="ibc"><p>機能を1つずつ覚えるのではなく、<strong>「日々の業務でLarkをどう使うか」</strong>を体験しながら習得します。研修が終わった日から、Larkを使って仕事ができる状態を目指します。</p>
+<ul><li>メッセージ・カレンダー・タスクを使った<strong>日常コミュニケーション</strong>ができる</li>
+<li>ビデオ会議を使った<strong>オンラインミーティング</strong>を主催・参加できる</li>
+<li>ドキュメント・シートを使った<strong>チーム共同作業</strong>ができる</li>
+<li>Base・Wikiを使った<strong>情報管理・ナレッジ共有</strong>ができる</li></ul></div></div>
+<div class="ib bp"><div class="ibt">💡 この研修の特徴</div><div class="ibc"><ul>
+<li><strong>業務シナリオベース</strong> ─ 「新しいプロジェクトがスタートした」「お客様との打ち合わせが入った」など、実際の業務場面からスタートします</li>
+<li><strong>ハンズオン形式</strong> ─ 説明を聞くだけでなく、その場で手を動かして体験します</li>
+<li><strong>段階的な習熟</strong> ─ Day 1 で基本操作 → Day 2 でチーム作業 → Day 3 で情報管理と、段階的にスキルアップします</li>
+<li><strong>複合的な学び</strong> ─ 1つのシナリオで複数のLark機能を横断的に使い、機能間の連携を自然に理解します</li></ul></div></div>
+<div class="toc-grid"><div class="toc-day"><div class="toc-day-header"><span class="dn">1</span>Day 1: 「今日から使い始める」─ Larkの基本と日常コミュニケーション</div><div class="toc-sessions"><div class="toc-si"><span class="toc-sn">Session 1: 出社初日 ─ Larkにログインして自分の居場所をつくる</span><span class="toc-st">60分</span></div><div class="toc-si"><span class="toc-sn">Session 2: チームに合流 ─ メッセージで仕事を動かす</span><span class="toc-st">60分</span></div><div class="toc-si"><span class="toc-sn">Session 3: スケジュール調整 ─ カレンダーとタスクで1日を回す</span><span class="toc-st">60分</span></div><div class="toc-si"><span class="toc-sn">Session 4: オンライン打ち合わせ ─ ビデオ会議を使いこなす</span><span class="toc-st">60分</span></div></div></div><div class="toc-day"><div class="toc-day-header"><span class="dn">2</span>Day 2: 「チームで動く」─ ドキュメント・シートで共同作業</div><div class="toc-sessions"><div class="toc-si"><span class="toc-sn">Session 5: 企画書を一緒につくる ─ ドキュメント共同編集</span><span class="toc-st">60分</span></div><div class="toc-si"><span class="toc-sn">Session 6: データをまとめる ─ シートでチーム管理表を作成</span><span class="toc-st">60分</span></div><div class="toc-si"><span class="toc-sn">Session 7: 会議から行動へ ─ 議事録・タスク・フォローアップ</span><span class="toc-st">60分</span></div><div class="toc-si"><span class="toc-sn">Session 8: 複合演習 ─ プロジェクトキックオフを再現する</span><span class="toc-st">60分</span></div></div></div><div class="toc-day"><div class="toc-day-header"><span class="dn">3</span>Day 3: 「情報を活かす」─ Base・Wikiで仕組みをつくる</div><div class="toc-sessions"><div class="toc-si"><span class="toc-sn">Session 9: 案件をまるごと管理 ─ Baseでデータベースを作成</span><span class="toc-st">60分</span></div><div class="toc-si"><span class="toc-sn">Session 10: 見える化する ─ Baseのビューとダッシュボード</span><span class="toc-st">60分</span></div><div class="toc-si"><span class="toc-sn">Session 11: チームの知恵を残す ─ Wikiでナレッジベースを構築</span><span class="toc-st">60分</span></div><div class="toc-si"><span class="toc-sn">Session 12: 総合演習 ─ 新規プロジェクトをLarkで立ち上げる</span><span class="toc-st">60分</span></div></div></div></div>
+</div></div>
+<div class="container"><div class="cs">
+<h2 class="sec"><span>📦</span> 研修の前に</h2>
+<div class="ib bwn"><div class="ibt">⚠️ 事前準備チェックリスト</div><div class="ibc"><ul class="cl">
+<li>Larkのアカウントが発行されている（管理者からの招待メールを確認）</li>
+<li>PCにLarkデスクトップアプリがインストールされている</li>
+<li>スマートフォンにLarkモバイルアプリがインストールされている</li>
+<li>ログインIDとパスワードが手元にある</li>
+<li>研修用のグループチャットに招待されている</li></ul></div></div>
+<div class="ib bd"><div class="ibt">📖 Larkとは</div><div class="ibc"><p>Larkは、メッセージ・ビデオ会議・カレンダー・ドキュメント・シート・タスク管理・データベース・Wikiなど、チームに必要な機能がすべて一つにまとまった<strong>オールインワンワークスペース</strong>です。</p>
+<p>複数のツールを行き来する必要がなく、Lark1つで日々の業務を完結できます。</p></div></div>
+</div></div>
+<div class="dd"><h2>Day 1</h2><p>「今日から使い始める」─ Larkの基本と日常コミュニケーション</p></div>
+<div class="container">
+<div class="sh">
+<div class="stag">📘 Session 1 / 12</div>
+<h1 class="stitle">出社初日 ─ Larkにログインして自分の居場所をつくる</h1>
+<p class="sdesc">新しい職場の初日。まずはLarkにログインして、プロフィールを整え、チームメンバーに挨拶するところから始めましょう。</p>
+<div class="smbar">
+<div class="smchip"><span>⏱</span> 60分</div>
+<div class="smchip"><span>🎯</span> ログイン・プロフィール設定・基本操作</div>
+<div class="smchip"><span>🔧</span> メッセージ（基礎）</div>
+</div></div>
+<div class="cs">
+<div class="ib bg"><div class="ibt">🎯 このセッションのゴール</div><div class="ibc"><ul><li>Larkにログインし、デスクトップアプリとモバイルアプリの両方を使える状態にする</li>
+<li>プロフィールを設定して、チームメンバーに自分を認識してもらえる状態にする</li>
+<li>Larkの画面構成を理解し、迷わず操作できるようになる</li>
+<li>グループチャットに参加し、最初のメッセージを送れるようになる</li></ul></div></div>
+<div class="scb"><div class="sch">🎬 シナリオ：入社初日のあなた</div><div class="scbb"><div class="scs"><p>今日はあなたの入社初日。デスクに着くと、IT担当者から「うちの会社ではLarkを使って仕事をしています。まずはログインして、チームのみんなに挨拶してください」と言われました。</p><p>PCの画面にはLarkのアイコンがあります。メールにはLarkの招待メールが届いています。さあ、最初の一歩を踏み出しましょう。</p></div></div></div>
+<h2 class="sec"><span>🔑</span> Larkにログインする</h2>
+<p>まずはLarkにログインします。デスクトップアプリとモバイルアプリの両方にログインしておくことで、PCでもスマートフォンでもシームレスに仕事ができるようになります。</p>
+<div class="ws"><div class="wsh">🖐 ハンズオン：Larkにログインしよう</div><div class="wsb"><div class="wsg"><strong>ゴール：</strong>PC・スマートフォンの両方でLarkにログインできた状態</div><ol class="sl"><li><strong>デスクトップアプリを起動する</strong><div class="ss"><p>PCのデスクトップまたはタスクバーにあるLarkアイコンをダブルクリックします。</p></div></li><li><strong>ログイン情報を入力する</strong><div class="ss"><p>招待メールに記載された方法（メールアドレス or 電話番号）でログインします。初回はパスワード設定が求められる場合があります。</p></div></li><li><strong>ログイン完了を確認する</strong><div class="ss"><p>ログインが成功すると、メッセージ画面が表示されます。左側にメニューアイコンが並んでいることを確認しましょう。</p></div></li><li><strong>モバイルアプリにもログインする</strong><div class="ss"><p>スマートフォンのLarkアプリを開き、同じアカウントでログインします。PCアプリの「設定」からQRコードを表示し、スマートフォンで読み取るとスムーズです。</p></div></li></ol></div></div>
+<div class="ib bt"><div class="ibt">💡 ポイント：PCとスマホの使い分け</div><div class="ibc"><p>Larkはどのデバイスでも同じ情報にアクセスできます。PCでは長文の作成やドキュメント編集がやりやすく、スマートフォンでは移動中の通知確認や簡単な返信に便利です。</p></div></div>
+<h2 class="sec"><span>👤</span> プロフィールを整える</h2>
+<p>チームメンバーがあなたを認識できるように、プロフィール写真と表示名を設定します。</p>
+<div class="ws"><div class="wsh">🖐 ハンズオン：プロフィールを設定しよう</div><div class="wsb"><div class="wsg"><strong>ゴール：</strong>写真・名前・ステータスメッセージが設定できた状態</div><ol class="sl"><li><strong>アバターをクリックする</strong><div class="ss"><p>画面左上のアバター（丸いアイコン）をクリック →「プロフィールを編集」を選択します。</p></div></li><li><strong>プロフィール写真を設定する</strong><div class="ss"><p>写真エリアをクリックして、顔がわかる写真をアップロードします。</p></div></li><li><strong>表示名を確認・修正する</strong><div class="ss"><p>フルネームが正しく表示されているか確認します。</p></div></li><li><strong>ステータスメッセージを設定する</strong><div class="ss"><p>「本日入社しました！よろしくお願いします」など、今の状態がわかるメッセージを設定してみましょう。</p></div></li></ol></div></div>
+<h2 class="sec"><span>🗺</span> Larkの画面を把握する</h2>
+<div class="ib bd"><div class="ibt">📖 Larkの主要ナビゲーション</div><div class="ibc"><ul>
+<li><strong>💬 メッセージ</strong> ─ チャット・グループチャット・ボットとの会話</li>
+<li><strong>📅 カレンダー</strong> ─ スケジュール管理・会議予約・空き時間確認</li>
+<li><strong>✅ タスク</strong> ─ やるべきことの管理・進捗トラッキング</li>
+<li><strong>📹 ビデオ会議</strong> ─ オンライン会議の開始・参加</li>
+<li><strong>📝 ドキュメント</strong> ─ 文書の作成・共同編集</li>
+<li><strong>📊 シート</strong> ─ 表計算・データ管理</li>
+<li><strong>🗄 Base</strong> ─ データベース・プロジェクト管理</li>
+<li><strong>📚 Wiki</strong> ─ ナレッジベース・社内情報集約</li></ul></div></div>
+<div class="ws"><div class="wsh">🖐 ハンズオン：画面を探検しよう</div><div class="wsb"><div class="wsg"><strong>ゴール：</strong>各メニューの場所を把握し、迷わず切り替えられる状態</div><ol class="sl"><li><strong>左側のナビゲーションを上から順にクリックしてみる</strong><div class="ss"><p>メッセージ → カレンダー → タスク → ビデオ会議 と切り替えて、それぞれの画面を確認します。</p></div></li><li><strong>検索機能を試す</strong><div class="ss"><p>画面上部の検索バー（またはショートカット Ctrl+K / Cmd+K）をクリックします。人名やキーワードで検索できることを確認しましょう。</p></div></li><li><strong>通知設定を確認する</strong><div class="ss"><p>アバター → 設定 → 通知 の順にアクセスし、通知がONになっていることを確認します。</p></div></li></ol></div></div>
+<div class="ib bt"><div class="ibt">💡 よく使うショートカット</div><div class="ibc"><ul><li><strong>Ctrl + K（Cmd + K）</strong>：グローバル検索</li><li><strong>Ctrl + N（Cmd + N）</strong>：新しいチャットを開く</li><li><strong>Ctrl + Shift + M</strong>：消音切り替え（ビデオ会議中）</li></ul></div></div>
+<h2 class="sec"><span>💬</span> グループチャットに挨拶する</h2>
+<div class="ws"><div class="wsh">🖐 ハンズオン：最初のメッセージを送ろう</div><div class="wsb"><div class="wsg"><strong>ゴール：</strong>研修用グループチャットに自己紹介メッセージを投稿できた状態</div><ol class="sl"><li><strong>研修用グループチャットを開く</strong><div class="ss"><p>メッセージ画面の左側チャットリストから、研修用のグループチャットを見つけてクリックします。</p></div></li><li><strong>メッセージを入力して送信する</strong><div class="ss"><p>下部のメッセージ入力欄に、自分の名前・部署・ひとことを書いて、Enterキーで送信します。</p></div></li><li><strong>他の人のメッセージにリアクションする</strong><div class="ss"><p>他の参加者の自己紹介メッセージにカーソルを合わせ、リアクション（絵文字）アイコンをクリックして👍などを送ります。</p></div></li><li><strong>スレッドで返信してみる</strong><div class="ss"><p>誰かのメッセージにカーソルを合わせ、「返信」アイコンをクリック → スレッド内にコメントを書いてみましょう。</p></div></li></ol></div></div>
+<div class="ib bp"><div class="ibt">💡 メッセージ vs スレッド返信</div><div class="ibc"><ul><li><strong>メッセージ（通常投稿）</strong>：新しい話題を始めるとき</li><li><strong>スレッド返信</strong>：特定のメッセージに対してコメントするとき</li></ul><p>スレッド返信を活用すると、グループチャットが話題ごとに整理されます。</p></div></div>
+<div class="ib bs"><div class="ibt">📝 まとめ</div><div class="ibc"><ul class="cl"><li>PC・スマートフォンの両方でLarkにログインできた</li><li>プロフィール写真・表示名・ステータスを設定した</li><li>Larkの画面構成を把握し、各機能の場所がわかった</li><li>グループチャットで自己紹介メッセージを送れた</li><li>リアクション・スレッド返信を使ってみた</li></ul></div></div>
+</div></div><div class="pb"></div>
+<div class="container">
+<div class="sh">
+<div class="stag">📘 Session 2 / 12</div>
+<h1 class="stitle">チームに合流 ─ メッセージで仕事を動かす</h1>
+<p class="sdesc">入社して数日。日々の業務連絡、ファイルの共有、確認事項のやりとりが始まりました。メッセージ機能をフル活用しましょう。</p>
+<div class="smbar">
+<div class="smchip"><span>⏱</span> 60分</div>
+<div class="smchip"><span>🎯</span> メッセージ応用・ファイル共有・ピン留め</div>
+<div class="smchip"><span>🔧</span> メッセージ（応用）</div>
+</div></div>
+<div class="cs">
+<div class="ib bg"><div class="ibt">🎯 このセッションのゴール</div><div class="ibc"><ul><li>@メンション（個人・全員）を使い分けて確実に相手に情報を届けられる</li>
+<li>ファイル・画像をメッセージで共有できる</li>
+<li>重要メッセージのピン留め・ブックマークを使いこなせる</li>
+<li>グループチャットの作成・設定ができる</li>
+<li>緊急連絡（バズ機能）の使い方を理解する</li></ul></div></div>
+<div class="scb"><div class="sch">🎬 シナリオ：プロジェクトの初期段階</div><div class="scbb"><div class="scs"><p>あなたはチームメンバーとして新しいプロジェクトに参加することになりました。プロジェクトリーダーから「メンバー間の連絡用にグループチャットを作ってほしい」と頼まれています。</p></div></div></div>
+<h2 class="sec"><span>📢</span> @メンションで確実に届ける</h2>
+<div class="ib bd"><div class="ibt">📖 @メンションの種類</div><div class="ibc"><ul><li><strong>@個人名</strong> ─ 特定の1人に通知を送る</li><li><strong>@全員</strong> ─ グループの全メンバーに通知を送る</li></ul></div></div>
+<div class="ws"><div class="wsh">🖐 ハンズオン：@メンションを使ってみよう</div><div class="wsb"><div class="wsg"><strong>ゴール：</strong>@メンションで特定の相手・全員に通知つきメッセージを送れた状態</div><ol class="sl"><li><strong>@メンションで個人にメッセージを送る</strong><div class="ss"><p>メッセージ入力欄に「@」と入力 → メンバーを選択 → メッセージを添えて送信します。</p></div></li><li><strong>@全員でグループ全体に連絡する</strong><div class="ss"><p>「@」と入力 →「全員」を選択して送信します。</p></div></li><li><strong>メンションされた通知を確認する</strong><div class="ss"><p>他の参加者からメンションされたら、通知がどのように届くか確認しましょう。</p></div></li></ol></div></div>
+<div class="ib bt"><div class="ibt">💡 @全員は本当に全員に通知が必要なときだけ</div><div class="ibc"><p>@全員は便利ですが、頻繁に使うと「オオカミ少年」になります。全員に確実に届けたい重要な連絡のときだけ使いましょう。</p></div></div>
+<h2 class="sec"><span>📎</span> ファイル・画像を共有する</h2>
+<div class="ws"><div class="wsh">🖐 ハンズオン：ファイルを共有してみよう</div><div class="wsb"><div class="wsg"><strong>ゴール：</strong>ファイル・画像・スクリーンショットをチャットで共有できた状態</div><ol class="sl"><li><strong>ファイルをドラッグ＆ドロップで共有する</strong><div class="ss"><p>PCのファイルをチャット画面にドラッグ＆ドロップするだけで送信されます。</p></div></li><li><strong>クリップボードから画像を貼り付ける</strong><div class="ss"><p>スクリーンショットを撮った後、Ctrl+V（Cmd+V）で貼り付けられます。</p></div></li><li><strong>共有されたファイルをプレビューする</strong><div class="ss"><p>チャットに共有されたファイルをクリックすると、Lark内でプレビューが開きます。</p></div></li></ol></div></div>
+<h2 class="sec"><span>📌</span> 大事な情報を埋もれさせない ─ ピン留め・ブックマーク</h2>
+<div class="ib bp"><div class="ibt">💡 ピン留め vs ブックマーク</div><div class="ibc"><ul><li><strong>ピン留め</strong>：グループ全体で共有する「掲示板」。全メンバーが見られる</li><li><strong>ブックマーク</strong>：自分だけの「お気に入り」。他の人には見えない</li></ul></div></div>
+<div class="ws"><div class="wsh">🖐 ハンズオン：ピン留めとブックマークを試そう</div><div class="wsb"><div class="wsg"><strong>ゴール：</strong>ピン留め・ブックマークの設定と確認ができた状態</div><ol class="sl"><li><strong>メッセージをピン留めする</strong><div class="ss"><p>ピン留めしたいメッセージにカーソル →「…」→「ピン留め」を選択。</p></div></li><li><strong>ブックマークに保存する</strong><div class="ss"><p>個人的に残しておきたいメッセージ →「…」→「ブックマーク」を選択。</p></div></li></ol></div></div>
+<h2 class="sec"><span>👥</span> グループチャットを作成する</h2>
+<div class="ws"><div class="wsh">🖐 ハンズオン：プロジェクト用グループチャットを作ろう</div><div class="wsb"><div class="wsg"><strong>ゴール：</strong>グループチャットを作成し、メンバーを招待して初期設定ができた状態</div><ol class="sl"><li><strong>新しいグループチャットを作成する</strong><div class="ss"><p>メッセージ画面右上の「＋」→「グループチャットを作成」を選択。</p></div></li><li><strong>グループ名を設定する</strong><div class="ss"><p>（例）「【PJ】〇〇プロジェクト」など、わかりやすい名前をつけます。</p></div></li><li><strong>メンバーを招待する</strong><div class="ss"><p>名前を検索してメンバーを追加します。</p></div></li><li><strong>グループの説明文を設定する</strong><div class="ss"><p>「⚙」設定から、グループの目的や投稿ルールを記載します。</p></div></li></ol></div></div>
+<div class="ib bt"><div class="ibt">💡 グループチャットの命名規則のすすめ</div><div class="ibc"><ul><li>【PJ】プロジェクト名 ─ プロジェクト関連</li><li>【部署】チーム名 ─ 部署・チーム連絡</li><li>【日次】〇〇朝会 ─ 定例連絡</li><li>【雑談】フリートーク ─ カジュアルな話題</li></ul></div></div>
+<h2 class="sec"><span>🔔</span> 緊急時のバズ機能</h2>
+<div class="ib bwn"><div class="ibt">⚠️ バズは本当に緊急のときだけ</div><div class="ibc"><p>バズは相手の画面にポップアップ通知が表示される強力な機能です。「システム障害が発生した」「お客様から至急の連絡が入った」など、本当に緊急のときだけ使いましょう。</p></div></div>
+<h2 class="sec"><span>👁</span> 既読確認で状況を把握する</h2>
+<div class="ib bd"><div class="ibt">📖 既読確認の見方</div><div class="ibc"><ul><li><strong>個人チャット</strong>：メッセージの下に「既読」と表示される</li><li><strong>グループチャット</strong>：メッセージをクリック → 既読/未読のメンバーリストが確認できる</li></ul></div></div>
+<div class="ib bs"><div class="ibt">📝 まとめ</div><div class="ibc"><ul class="cl"><li>@メンション（個人・全員）を使い分けられた</li><li>ファイル・画像をチャットで共有できた</li><li>ピン留め・ブックマークで重要情報を整理できた</li><li>グループチャットを作成し、メンバーを招待できた</li><li>バズ機能・既読確認の仕組みを理解した</li></ul></div></div>
+</div></div><div class="pb"></div>
+<div class="container">
+<div class="sh">
+<div class="stag">📘 Session 3 / 12</div>
+<h1 class="stitle">スケジュール調整 ─ カレンダーとタスクで1日を回す</h1>
+<p class="sdesc">仕事を進めるうえで「いつ」「何を」やるかの管理は欠かせません。カレンダーとタスクで日常業務のリズムをLarkで作りましょう。</p>
+<div class="smbar">
+<div class="smchip"><span>⏱</span> 60分</div>
+<div class="smchip"><span>🎯</span> カレンダー・タスク管理</div>
+<div class="smchip"><span>🔧</span> カレンダー / タスク</div>
+</div></div>
+<div class="cs">
+<div class="ib bg"><div class="ibt">🎯 このセッションのゴール</div><div class="ibc"><ul><li>カレンダーで予定を作成し、参加者を招待できる</li>
+<li>メンバーの空き時間を確認して効率的にスケジュール調整ができる</li>
+<li>ビデオ会議リンクを予定に紐づけられる</li>
+<li>タスクを作成し、期限・担当者を設定できる</li>
+<li>チャットからタスクを直接作成できる</li></ul></div></div>
+<div class="scb"><div class="sch">🎬 シナリオ：今週のスケジュールを整理する</div><div class="scbb"><div class="scs"><p>上司から「来週、お客様との打ち合わせをセットしてほしい」と頼まれました。また、自分のタスクも増えてきて、やるべきことを整理して抜け漏れなく進めたいところです。</p></div></div></div>
+<h2 class="sec"><span>📅</span> カレンダーで予定を管理する</h2>
+<div class="ws"><div class="wsh">🖐 ハンズオン：会議の予定を作成しよう</div><div class="wsb"><div class="wsg"><strong>ゴール：</strong>参加者を招待し、ビデオ会議リンク付きの予定を作成できた状態</div><ol class="sl"><li><strong>カレンダー画面を開く</strong><div class="ss"><p>左側ナビゲーションから「カレンダー」をクリックします。</p></div></li><li><strong>新しい予定を作成する</strong><div class="ss"><p>カレンダー上の空き時間帯をクリック、または「＋ 予定を作成」ボタンをクリックします。</p></div></li><li><strong>予定の基本情報を入力する</strong><div class="ss"><p>タイトル・日時・所要時間を設定します。</p></div></li><li><strong>参加者を招待する</strong><div class="ss"><p>「参加者を追加」欄で、研修の参加者を検索して追加します。</p></div></li><li><strong>ビデオ会議リンクを追加する</strong><div class="ss"><p>「ビデオ会議を追加」をクリックし、Larkミーティングリンクを自動生成します。</p></div></li><li><strong>空き時間を確認する</strong><div class="ss"><p>参加者追加後、「空き時間を確認」タブで全員の空き時間帯を確認します。</p></div></li></ol></div></div>
+<div class="ib bt"><div class="ibt">💡 カレンダーの便利な使い方</div><div class="ibc"><ul><li><strong>繰り返し設定</strong>：毎週の定例会議は一度にまとめて作成</li><li><strong>リマインダー</strong>：予定の15分前など事前通知で忘れ防止</li><li><strong>説明欄の活用</strong>：アジェンダや参考資料リンクを記載</li></ul></div></div>
+<h2 class="sec"><span>✅</span> タスクで「やること」を管理する</h2>
+<div class="ws"><div class="wsh">🖐 ハンズオン：タスクを作成して管理しよう</div><div class="wsb"><div class="wsg"><strong>ゴール：</strong>タスクを作成し、期限・担当者を設定して管理できた状態</div><ol class="sl"><li><strong>タスク画面を開く</strong><div class="ss"><p>左側ナビゲーションから「タスク」をクリックします。</p></div></li><li><strong>新しいタスクを作成する</strong><div class="ss"><p>「＋ タスクを追加」→ タスク名を入力（例：「お客様打ち合わせの資料を準備する」）</p></div></li><li><strong>期限を設定する</strong><div class="ss"><p>「期限」をクリック → 日付を選択。カレンダーにもタスクが表示されます。</p></div></li><li><strong>担当者を設定する</strong><div class="ss"><p>「担当者」欄で自分または他のメンバーを設定。相手に通知が届きます。</p></div></li><li><strong>タスクを完了する</strong><div class="ss"><p>終わったらチェックボックスをクリックして完了にします。</p></div></li></ol></div></div>
+<div class="ib bp"><div class="ibt">💡 チャットからタスクを作成する ─ 最強の連携</div><div class="ibc"><p>チャットで「これやっておいて」と言われたら、そのメッセージから直接タスクを作成できます。メッセージにカーソル →「…」→「タスクを作成」。メッセージ内容がそのままタスクの説明に入り、「頼まれたけど忘れた」がなくなります。</p></div></div>
+<div class="ws"><div class="wsh">🖐 ハンズオン：チャットからタスクを作成しよう</div><div class="wsb"><div class="wsg"><strong>ゴール：</strong>チャットメッセージから直接タスクを作成できた状態</div><ol class="sl"><li><strong>研修グループチャットで依頼メッセージを送る</strong><div class="ss"><p>（例）「@〇〇さん 来週の会議資料のドラフトを金曜日までにお願いします」</p></div></li><li><strong>そのメッセージからタスクを作成する</strong><div class="ss"><p>送信したメッセージ →「…」→「タスクを作成」を選択。</p></div></li><li><strong>タスクの詳細を設定して保存する</strong><div class="ss"><p>期限と担当者を設定して保存。チャットとタスクが自動リンクされます。</p></div></li></ol></div></div>
+<div class="ib bs"><div class="ibt">📝 まとめ</div><div class="ibc"><ul class="cl"><li>カレンダーで予定を作成し、参加者を招待できた</li><li>メンバーの空き時間を確認して最適な時間帯を見つけられた</li><li>ビデオ会議リンクを予定に追加できた</li><li>タスクを作成し、期限・担当者を設定できた</li><li>チャットメッセージからタスクを直接作成できた</li></ul></div></div>
+</div></div><div class="pb"></div>
+<div class="container">
+<div class="sh">
+<div class="stag">📘 Session 4 / 12</div>
+<h1 class="stitle">オンライン打ち合わせ ─ ビデオ会議を使いこなす</h1>
+<p class="sdesc">ビデオ会議は日常的に使う機能です。会議の開始・参加、画面共有、文字起こし、録画まで身につけましょう。</p>
+<div class="smbar">
+<div class="smchip"><span>⏱</span> 60分</div>
+<div class="smchip"><span>🎯</span> ビデオ会議の操作全般</div>
+<div class="smchip"><span>🔧</span> ビデオ会議</div>
+</div></div>
+<div class="cs">
+<div class="ib bg"><div class="ibt">🎯 このセッションのゴール</div><div class="ibc"><ul><li>カレンダーからワンクリックでビデオ会議に参加できる</li>
+<li>画面共有を使ってプレゼンテーションができる</li>
+<li>自動文字起こし機能をONにして議事録の元データを取得できる</li>
+<li>会議を録画し、後から共有できる</li></ul></div></div>
+<div class="scb"><div class="sch">🎬 シナリオ：お客様とのオンライン打ち合わせ</div><div class="scbb"><div class="scs"><p>Session 3で予約した打ち合わせの当日が来ました。あなたは資料を画面共有しながら説明する役割です。会議内容は文字起こしで記録し、後から議事録にまとめる予定です。</p></div></div></div>
+<h2 class="sec"><span>📹</span> 会議に参加する</h2>
+<div class="ws"><div class="wsh">🖐 ハンズオン：ビデオ会議に参加しよう</div><div class="wsb"><div class="wsg"><strong>ゴール：</strong>カレンダー・チャットからビデオ会議に参加できた状態</div><ol class="sl"><li><strong>カレンダーから参加する</strong><div class="ss"><p>カレンダーで予定をクリック →「ビデオ会議に参加」ボタンをクリック。最もスムーズな参加方法です。</p></div></li><li><strong>チャット通知から参加する</strong><div class="ss"><p>会議開始時刻に届く通知の「参加」ボタンからも参加できます。</p></div></li><li><strong>参加前の設定を確認する</strong><div class="ss"><p>カメラ・マイクのON/OFF、背景設定をプレビュー画面で確認してから参加しましょう。</p></div></li></ol></div></div>
+<h2 class="sec"><span>🎛</span> 会議中の操作</h2>
+<div class="ib bd"><div class="ibt">📖 会議画面の主要ボタン</div><div class="ibc"><ul><li><strong>🎤 マイク</strong> ─ 発言しないときはOFFでノイズ防止</li><li><strong>📷 カメラ</strong> ─ 顔を見せたほうが会話がスムーズ</li><li><strong>🖥 画面共有</strong> ─ 自分の画面を参加者に見せる</li><li><strong>💬 チャット</strong> ─ テキストでコメントやURL共有</li><li><strong>📝 文字起こし</strong> ─ 発言の自動テキスト化</li><li><strong>⏺ 録画</strong> ─ 録画開始/停止</li></ul></div></div>
+<h3 class="sub">画面共有で資料を見せる</h3>
+<div class="ws"><div class="wsh">🖐 ハンズオン：画面共有を試そう</div><div class="wsb"><div class="wsg"><strong>ゴール：</strong>3つの画面共有方法を理解し、実際に共有できた状態</div><ol class="sl"><li><strong>画面全体を共有する</strong><div class="ss"><p>「画面共有」→「デスクトップ全体」。資料を切り替えながら説明したいときに便利。</p></div></li><li><strong>特定のウィンドウだけ共有する</strong><div class="ss"><p>「画面共有」→「ウィンドウ」から特定アプリを選択。プライバシーも守れます。</p></div></li><li><strong>画面共有を終了する</strong><div class="ss"><p>画面上部の「共有を停止」ボタンをクリック。</p></div></li></ol></div></div>
+<div class="ib bt"><div class="ibt">💡 画面共有のベストプラクティス</div><div class="ibc"><ul><li>共有前に通知をOFFに（プライベート通知の映り込み防止）</li><li>不要なタブやウィンドウは閉じておく</li><li>「ウィンドウ共有」で見せたいものだけ見せるのが安全</li></ul></div></div>
+<h3 class="sub">文字起こし・録画で記録を残す</h3>
+<div class="ws"><div class="wsh">🖐 ハンズオン：文字起こしと録画を使おう</div><div class="wsb"><div class="wsg"><strong>ゴール：</strong>会議の文字起こし・録画をONにして記録を残せた状態</div><ol class="sl"><li><strong>自動文字起こしをONにする</strong><div class="ss"><p>ツールバーの「字幕/文字起こし」→ ONに。発言がリアルタイムでテキスト化されます。</p></div></li><li><strong>録画を開始する</strong><div class="ss"><p>「録画」ボタン → 参加者全員に「録画中」の表示が出ます。</p></div></li><li><strong>会議終了後に記録を確認する</strong><div class="ss"><p>文字起こしテキストと録画はカレンダーの予定に自動で紐づけられます。</p></div></li></ol></div></div>
+<div class="ib bs"><div class="ibt">📝 まとめ</div><div class="ibc"><ul class="cl"><li>カレンダーからワンクリックでビデオ会議に参加できた</li><li>画面共有（全体/ウィンドウ）を使えた</li><li>文字起こし機能をONにして発言を記録できた</li><li>会議を録画し、会議後に記録を確認できた</li></ul></div></div>
+<div class="daycomp"><div class="ibt" style="color:var(--accent);font-size:18px;">🎉 Day 1 完了！</div><div class="ibc">
+<p>おめでとうございます！Day 1では、Larkの基本操作と日常コミュニケーションに必要なスキルを習得しました。</p>
+<ul><li>✅ Larkにログインし、プロフィールを整えた</li><li>✅ メッセージで仕事のやりとりができるようになった</li><li>✅ カレンダーとタスクで予定とやることを管理できるようになった</li><li>✅ ビデオ会議に参加し、画面共有・録画ができるようになった</li></ul></div></div>
+<div class="hw"><div class="hwt">📝 Day 1 宿題（任意）</div><div class="ibc"><ul>
+<li>同僚と個人チャットで1往復やりとりをしてみる</li><li>明日の予定をカレンダーに1つ登録してみる</li>
+<li>今週やるべきことを3つタスクに登録してみる</li><li>スマートフォンのLarkアプリから通知を確認し、メッセージに返信してみる</li></ul></div></div>
+</div></div><div class="pb"></div>
+<div class="dd"><h2>Day 2</h2><p>「チームで動く」─ ドキュメント・シートで共同作業</p></div>
+<div class="container">
+<div class="sh">
+<div class="stag">📘 Session 5 / 12</div>
+<h1 class="stitle">企画書を一緒につくる ─ ドキュメント共同編集</h1>
+<p class="sdesc">Larkのドキュメントでは、チームメンバーが同じファイルをリアルタイムで一緒に編集できます。</p>
+<div class="smbar">
+<div class="smchip"><span>⏱</span> 60分</div>
+<div class="smchip"><span>🎯</span> ドキュメント作成・共同編集</div>
+<div class="smchip"><span>🔧</span> ドキュメント</div>
+</div></div>
+<div class="cs">
+<div class="ib bg"><div class="ibt">🎯 このセッションのゴール</div><div class="ibc"><ul><li>Larkドキュメントを新規作成し、基本的な文書を書ける</li>
+<li>見出し・箇条書き・表などで読みやすい文書を構成できる</li>
+<li>他のメンバーとリアルタイムで共同編集できる</li>
+<li>コメント機能でフィードバック・質問ができる</li>
+<li>ドキュメントの共有設定（権限管理）ができる</li></ul></div></div>
+<div class="scb"><div class="sch">🎬 シナリオ：チームで企画書を作成する</div><div class="scbb"><div class="scs"><p>プロジェクトリーダーから「来月のイベントの企画書をチームで作ってほしい」と指示がありました。Larkドキュメントならチーム全員で同時に書き進められます。</p></div></div></div>
+<h2 class="sec"><span>📝</span> ドキュメントを作成する</h2>
+<div class="ws"><div class="wsh">🖐 ハンズオン：企画書のドキュメントを作ろう</div><div class="wsb"><div class="wsg"><strong>ゴール：</strong>見出し・本文・表を使った構成の整った文書を作成できた状態</div><ol class="sl"><li><strong>新しいドキュメントを作成する</strong><div class="ss"><p>ナビゲーション →「＋ 新規作成」→「ドキュメント」を選択。</p></div></li><li><strong>タイトルを入力する</strong><div class="ss"><p>（例）「〇〇イベント企画書（研修練習用）」</p></div></li><li><strong>見出しを使って構成を作る</strong><div class="ss"><p>「/」入力でメニュー表示。見出し1で「概要」「目的」「実施内容」「スケジュール」「予算」を作成。</p></div></li><li><strong>本文を書く</strong><div class="ss"><p>概要セクションに内容を記入。箇条書きは「-」＋半角スペースで自動変換。</p></div></li><li><strong>表を挿入する</strong><div class="ss"><p>「/」→「表」で3列×4行の表を作り、ヘッダーを入力。</p></div></li></ol></div></div>
+<div class="ib bt"><div class="ibt">💡 「/」コマンド ─ ドキュメントの万能ツール</div><div class="ibc"><p>ドキュメント内で「/」を入力すると、見出し・箇条書き・表・画像・チェックリスト・メンション・コードブロックなど様々な要素を挿入できます。キーボードから手を離さずに素早く操作できる便利機能です。</p></div></div>
+<h2 class="sec"><span>👥</span> リアルタイムで共同編集する</h2>
+<div class="ws"><div class="wsh">🖐 ハンズオン：チームで同時に編集しよう</div><div class="wsb"><div class="wsg"><strong>ゴール：</strong>複数人で同じドキュメントを同時に編集し、他の人の編集がリアルタイムで見えた状態</div><ol class="sl"><li><strong>ドキュメントを共有する</strong><div class="ss"><p>右上の「共有」→ メンバーにリンク共有。権限は「編集可能」に設定。</p></div></li><li><strong>分担して書く</strong><div class="ss"><p>メンバーそれぞれが異なるセクションを担当。他の人のカーソルが色分け表示されるのを確認。</p></div></li><li><strong>コメントでフィードバックする</strong><div class="ss"><p>他のメンバーの文章を選択 → 「コメント」でフィードバックを記入。</p></div></li><li><strong>コメントに返信・解決する</strong><div class="ss"><p>自分へのコメントに返信し、修正後「解決」をクリック。</p></div></li></ol></div></div>
+<h2 class="sec"><span>🔒</span> 共有と権限の管理</h2>
+<div class="ib bd"><div class="ibt">📖 権限レベル</div><div class="ibc"><ul><li><strong>閲覧のみ</strong> ─ 読めるが編集不可</li><li><strong>コメント可能</strong> ─ コメントは書けるが本文編集不可</li><li><strong>編集可能</strong> ─ 自由に編集可</li></ul><p>社外への共有は「閲覧のみ」が一般的です。</p></div></div>
+<div class="ib bs"><div class="ibt">📝 まとめ</div><div class="ibc"><ul class="cl"><li>ドキュメントを新規作成し、見出し・本文・表で構成できた</li><li>「/」コマンドで各種要素を挿入できた</li><li>チームメンバーとリアルタイムで共同編集できた</li><li>コメント機能でフィードバックの授受ができた</li><li>共有設定で適切な権限を設定できた</li></ul></div></div>
+</div></div><div class="pb"></div>
+<div class="container">
+<div class="sh">
+<div class="stag">📘 Session 6 / 12</div>
+<h1 class="stitle">データをまとめる ─ シートでチーム管理表を作成</h1>
+<p class="sdesc">予算管理、進捗一覧、連絡先リスト… 表形式のデータ管理をLarkシートで行いましょう。</p>
+<div class="smbar">
+<div class="smchip"><span>⏱</span> 60分</div>
+<div class="smchip"><span>🎯</span> シート作成・関数・共有</div>
+<div class="smchip"><span>🔧</span> シート</div>
+</div></div>
+<div class="cs">
+<div class="ib bg"><div class="ibt">🎯 このセッションのゴール</div><div class="ibc"><ul><li>Larkシートを新規作成し、表を構成できる</li>
+<li>基本的な関数（SUM, AVERAGE, IF）を使える</li>
+<li>条件付き書式でデータを視覚的に強調できる</li>
+<li>チームで同時にシートを編集できる</li>
+<li>フィルターとソートでデータを整理できる</li></ul></div></div>
+<div class="scb"><div class="sch">🎬 シナリオ：イベント予算管理表をつくる</div><div class="scbb"><div class="scs"><p>Session 5で企画したイベントの予算管理が必要に。各担当者が費目ごとの金額を入力し、合計を自動計算、予算オーバーの項目は色で強調する管理表をLarkシートで作りましょう。</p></div></div></div>
+<h2 class="sec"><span>📊</span> シートを作成する</h2>
+<div class="ws"><div class="wsh">🖐 ハンズオン：予算管理シートを作ろう</div><div class="wsb"><div class="wsg"><strong>ゴール：</strong>関数・条件付き書式を使った予算管理シートが完成した状態</div><ol class="sl"><li><strong>新しいシートを作成する</strong><div class="ss"><p>「＋ 新規作成」→「シート」。タイトル：「イベント予算管理表（研修用）」</p></div></li><li><strong>ヘッダー行を作成する</strong><div class="ss"><p>A1〜E1に「費目」「担当者」「予算（円）」「実績（円）」「差額」を入力。</p></div></li><li><strong>データを入力する</strong><div class="ss"><p>5行分の練習データを入力（例：会場費 / 田中 / 500000 / 480000）。</p></div></li><li><strong>関数を設定する</strong><div class="ss"><p>E2に「=C2-D2」で差額計算。最下行に「=SUM(C2:C6)」で合計計算。</p></div></li><li><strong>条件付き書式を設定する</strong><div class="ss"><p>E列を選択 →「条件付き書式」→「0より小さい場合」→ 赤色で強調。</p></div></li></ol></div></div>
+<div class="ib bt"><div class="ibt">💡 Excelユーザーへ：Larkシートの特徴</div><div class="ibc"><ul><li>Excelとほぼ同じ関数が使えます（SUM, VLOOKUP, IF, COUNTIFなど）</li><li>最大の違いは<strong>リアルタイム共同編集</strong></li><li>Excelファイル（.xlsx）のインポート・エクスポートにも対応</li><li>@メンションでセル内にコメント＋通知が可能</li></ul></div></div>
+<div class="ib bs"><div class="ibt">📝 まとめ</div><div class="ibc"><ul class="cl"><li>Larkシートを新規作成し、表を構成できた</li><li>SUM・IF関数で自動計算を設定できた</li><li>条件付き書式でデータを視覚化できた</li><li>フィルター・ソートでデータ整理ができた</li><li>チームメンバーとリアルタイムで共同編集できた</li></ul></div></div>
+</div></div><div class="pb"></div>
+<div class="container">
+<div class="sh">
+<div class="stag">📘 Session 7 / 12</div>
+<h1 class="stitle">会議から行動へ ─ 議事録・タスク・フォローアップ</h1>
+<p class="sdesc">会議が終わった後「で、何するんだっけ？」とならないために。議事録 → タスク化 → フォローアップの流れを学びます。</p>
+<div class="smbar">
+<div class="smchip"><span>⏱</span> 60分</div>
+<div class="smchip"><span>🎯</span> 会議→議事録→タスク→フォロー</div>
+<div class="smchip"><span>🔧</span> ビデオ会議 / ドキュメント / タスク / メッセージ</div>
+</div></div>
+<div class="cs">
+<div class="ib bg"><div class="ibt">🎯 このセッションのゴール</div><div class="ibc"><ul><li>ビデオ会議中にリアルタイムで議事録を作成できる</li>
+<li>文字起こしデータを活用して議事録を効率的にまとめられる</li>
+<li>議事録から直接タスクを作成し、担当者にアサインできる</li>
+<li>会議後にグループチャットで議事録とタスクを共有できる</li></ul></div></div>
+<div class="scb"><div class="sch">🎬 シナリオ：プロジェクト進捗会議</div><div class="scbb"><div class="scs"><p>週次進捗会議が行われます。あなたは議事録担当。会議中に要点を記録し、決定事項とアクションをタスクとして整理し、会議後にチーム全体に共有する一連の流れをLarkで完結させましょう。</p></div></div></div>
+<h2 class="sec"><span>📋</span> 会議中に議事録を作成する</h2>
+<div class="ws"><div class="wsh">🖐 ハンズオン：リアルタイム議事録ワークフロー</div><div class="wsb"><div class="wsg"><strong>ゴール：</strong>会議中の議事録作成 → タスク化 → 共有の一連の流れが体験できた状態</div><ol class="sl"><li><strong>ビデオ会議を開始し、文字起こしをONにする</strong><div class="ss"><p>カレンダーから会議を開始し、ツールバーの文字起こし機能をONにします。</p></div></li><li><strong>議事録ドキュメントを開く</strong><div class="ss"><p>会議ツールバーの「議事録」ボタンをクリック。会議に紐づいたドキュメントが自動生成されます。</p></div></li><li><strong>議事録テンプレートを活用する</strong><div class="ss"><p>議事録には「議題」「決定事項」「アクションアイテム」などのセクションを設けて記録します。</p></div></li><li><strong>文字起こしを参照しながら要点をまとめる</strong><div class="ss"><p>文字起こしの内容を確認しながら、重要な発言や決定事項を議事録に記入します。</p></div></li><li><strong>アクションアイテムをその場でタスク化する</strong><div class="ss"><p>議事録内の「アクションアイテム」セクションで、各項目を@メンション付きでタスクに変換します。担当者・期限を明記。</p></div></li><li><strong>会議終了後、グループチャットに共有する</strong><div class="ss"><p>議事録のリンクをプロジェクトグループチャットに投稿。@全員で共有します。</p></div></li></ol></div></div>
+<div class="ib bp"><div class="ibt">💡 会議→行動の黄金フロー</div><div class="ibc"><ul><li><strong>会議前</strong>：カレンダーの予定にアジェンダを記載</li><li><strong>会議中</strong>：文字起こしON → リアルタイム議事録 → アクションアイテム記録</li><li><strong>会議後</strong>：タスク化 → チャットで共有 → フォローアップ</li></ul><p>この流れをLark内で完結させることで「決めたのに動かない」を防げます。</p></div></div>
+<div class="ib bs"><div class="ibt">📝 まとめ</div><div class="ibc"><ul class="cl"><li>ビデオ会議中にリアルタイムで議事録を作成できた</li><li>文字起こしデータを活用して効率的にまとめられた</li><li>議事録から直接タスクを作成し担当者にアサインできた</li><li>会議後にグループチャットで議事録を共有できた</li></ul></div></div>
+</div></div><div class="pb"></div>
+<div class="container">
+<div class="sh">
+<div class="stag">📘 Session 8 / 12</div>
+<h1 class="stitle">複合演習 ─ プロジェクトキックオフを再現する</h1>
+<p class="sdesc">Day 1〜2で学んだ機能を総動員して、プロジェクトのキックオフを一から再現します。実践的な複合演習です。</p>
+<div class="smbar">
+<div class="smchip"><span>⏱</span> 60分</div>
+<div class="smchip"><span>🎯</span> Day1-2の総合演習</div>
+<div class="smchip"><span>🔧</span> メッセージ / カレンダー / ビデオ会議 / ドキュメント / シート / タスク</div>
+</div></div>
+<div class="cs">
+<div class="ib bg"><div class="ibt">🎯 このセッションのゴール</div><div class="ibc"><ul><li>プロジェクト開始に必要な一連のセットアップをLarkで完了できる</li>
+<li>複数の機能を組み合わせて業務フローを構築できる</li>
+<li>チームメンバーと協力してプロジェクトを立ち上げられる</li></ul></div></div>
+<div class="scb"><div class="sch">🎬 シナリオ：新プロジェクト「社内研修制度リニューアル」</div><div class="scbb"><div class="scs"><p>あなたのチームに新しいプロジェクトが始まります。プロジェクト名は「社内研修制度リニューアル」。チーム4名で3ヶ月かけて進めます。今日はキックオフとして、必要な環境整備と最初の会議を行います。</p></div></div></div>
+<h2 class="sec"><span>🚀</span> 演習の進め方</h2>
+<p>以下のタスクを60分以内にチームで分担して完了させてください。Day 1〜2で学んだスキルを自分で判断して組み合わせます。</p>
+<div class="ws"><div class="wsh">🖐 ハンズオン：プロジェクトキックオフ演習</div><div class="wsb"><div class="wsg"><strong>ゴール：</strong>すべてのセットアップが完了し、プロジェクトが始動できる状態</div><ol class="sl"><li><strong>プロジェクト用グループチャットを作成する</strong><div class="ss"><p>グループ名の命名規則を適用し、メンバーを招待。グループの説明文にプロジェクト概要を記載。</p></div></li><li><strong>キックオフ会議をカレンダーに登録する</strong><div class="ss"><p>参加者の空き時間を確認し、ビデオ会議リンク付きの予定を作成。説明欄にアジェンダを記載。</p></div></li><li><strong>プロジェクト企画書のドキュメントを作成する</strong><div class="ss"><p>見出しで構成を作り、チームで分担して内容を記入。コメントでフィードバック。</p></div></li><li><strong>予算管理シートを作成する</strong><div class="ss"><p>費目・予算・実績の管理表を作成。SUM関数で合計計算、条件付き書式を設定。</p></div></li><li><strong>キックオフ会議を実施する</strong><div class="ss"><p>ビデオ会議を開始し、文字起こしON。企画書を画面共有しながら議論。リアルタイムで議事録を作成。</p></div></li><li><strong>会議の決定事項をタスク化して共有する</strong><div class="ss"><p>議事録からアクションアイテムをタスクに変換。担当者・期限を設定。グループチャットで議事録を共有。</p></div></li></ol></div></div>
+<div class="ib bsc"><div class="ibt">🏆 振り返りチェックポイント</div><div class="ibc"><ul class="cl">
+<li>グループチャットは適切な名前・説明文で作成できたか</li>
+<li>会議は空き時間を確認して設定できたか</li>
+<li>ドキュメントは見出しで構成され、チームで共同編集できたか</li>
+<li>シートには関数・条件付き書式が設定されているか</li>
+<li>会議では文字起こし・議事録が作成されたか</li>
+<li>決定事項はタスクとして担当者に割り当てられたか</li></ul></div></div>
+<div class="daycomp"><div class="ibt" style="color:var(--accent);font-size:18px;">🎉 Day 2 完了！</div><div class="ibc">
+<p>Day 2では、チームでの共同作業スキルを習得しました。</p>
+<ul><li>✅ ドキュメントでリアルタイム共同編集ができるようになった</li><li>✅ シートでデータ管理と関数が使えるようになった</li><li>✅ 会議→議事録→タスクの一連のフローが回せるようになった</li><li>✅ 複数の機能を組み合わせたプロジェクト運営ができた</li></ul></div></div>
+<div class="hw"><div class="hwt">📝 Day 2 宿題（任意）</div><div class="ibc"><ul>
+<li>実際の業務でドキュメントを1つ作成し、同僚に共有してみる</li><li>次の会議で議事録機能を使ってみる</li>
+<li>チャットで受けた依頼をタスク化してみる</li></ul></div></div>
+</div></div><div class="pb"></div>
+<div class="dd"><h2>Day 3</h2><p>「情報を活かす」─ Base・Wikiで仕組みをつくる</p></div>
+<div class="container">
+<div class="sh">
+<div class="stag">📘 Session 9 / 12</div>
+<h1 class="stitle">案件をまるごと管理 ─ Baseでデータベースを作成</h1>
+<p class="sdesc">ExcelやスプレッドシートではなくBaseを使う理由。それはデータをただ並べるだけでなく「管理する仕組み」を作れるからです。</p>
+<div class="smbar">
+<div class="smchip"><span>⏱</span> 60分</div>
+<div class="smchip"><span>🎯</span> Base作成・フィールド設計</div>
+<div class="smchip"><span>🔧</span> Base</div>
+</div></div>
+<div class="cs">
+<div class="ib bg"><div class="ibt">🎯 このセッションのゴール</div><div class="ibc"><ul><li>Baseの概念（テーブル・フィールド・レコード）を理解する</li>
+<li>新しいBaseを作成し、業務に合ったフィールドを設計できる</li>
+<li>フィールドタイプ（テキスト・数値・単一選択・日付・人物など）を使い分けられる</li>
+<li>データを入力し、フィルター・ソートで整理できる</li></ul></div></div>
+<div class="scb"><div class="sch">🎬 シナリオ：営業案件を管理する</div><div class="scbb"><div class="scs"><p>チームで複数の営業案件を抱えています。「どの案件が今どの段階か」「担当は誰か」「次のアクションはいつか」── Excelでは限界がある案件管理を、Baseで構造化された仕組みとして作りましょう。</p></div></div></div>
+<h2 class="sec"><span>🗄</span> Baseとは ─ シートとの違い</h2>
+<div class="ib bd"><div class="ibt">📖 BaseとSheet（シート）の違い</div><div class="ibc"><ul><li><strong>シート</strong> ─ セルに自由にデータを入力する表計算。Excelのように柔軟だが、データの構造化は自分で行う</li><li><strong>Base</strong> ─ フィールド（列）にデータ型を定義するデータベース。入力ルールが統一され、ビュー切り替え・フィルター・集計が強力</li></ul><p>「みんなで同じルールでデータを入れて、いろんな切り口で見たい」場合はBaseが最適です。</p></div></div>
+<h2 class="sec"><span>🏗</span> Baseを作成する</h2>
+<div class="ws"><div class="wsh">🖐 ハンズオン：営業案件管理Baseを作ろう</div><div class="wsb"><div class="wsg"><strong>ゴール：</strong>フィールド設計が完了し、データ入力ができた状態</div><ol class="sl"><li><strong>新しいBaseを作成する</strong><div class="ss"><p>ナビゲーション →「＋ 新規作成」→「Base」→ タイトル：「営業案件管理（研修用）」</p></div></li><li><strong>フィールド（列）を設計する</strong><div class="ss"><p>以下のフィールドを作成します：<br>・案件名（テキスト）<br>・顧客名（テキスト）<br>・担当者（人物）<br>・ステータス（単一選択：見込み / 提案中 / 交渉中 / 受注 / 失注）<br>・金額（数値 / 通貨形式）<br>・次回アクション日（日付）<br>・メモ（テキスト / 長文）</p></div></li><li><strong>フィールドタイプを正しく設定する</strong><div class="ss"><p>各フィールド名の横のアイコンをクリックし、適切なタイプを選択します。「ステータス」は単一選択で選択肢を追加。</p></div></li><li><strong>練習データを5件入力する</strong><div class="ss"><p>架空の営業案件データを入力します。ステータスや担当者はドロップダウン・メンバーリストから選択。</p></div></li><li><strong>フィルターで絞り込む</strong><div class="ss"><p>「フィルター」→「ステータス = 提案中」で絞り込み。条件に合うレコードだけが表示されることを確認。</p></div></li></ol></div></div>
+<div class="ib bt"><div class="ibt">💡 フィールドタイプの選び方</div><div class="ibc"><ul><li><strong>テキスト</strong>：自由入力（案件名、メモなど）</li><li><strong>単一選択</strong>：決まった選択肢から1つ選ぶ（ステータス、カテゴリなど）</li><li><strong>複数選択</strong>：複数の選択肢を選べる（タグ、スキルなど）</li><li><strong>数値</strong>：数字データ（金額、数量など）</li><li><strong>日付</strong>：日付データ（期限、予定日など）</li><li><strong>人物</strong>：Larkのメンバーを紐づけ（担当者、承認者など）</li><li><strong>チェックボックス</strong>：ON/OFF（完了フラグなど）</li></ul></div></div>
+<div class="ib bs"><div class="ibt">📝 まとめ</div><div class="ibc"><ul class="cl"><li>Baseの概念（テーブル・フィールド・レコード）を理解した</li><li>Baseを新規作成し、業務に合ったフィールドを設計できた</li><li>フィールドタイプを適切に使い分けられた</li><li>データを入力し、フィルター・ソートで整理できた</li></ul></div></div>
+</div></div><div class="pb"></div>
+<div class="container">
+<div class="sh">
+<div class="stag">📘 Session 10 / 12</div>
+<h1 class="stitle">見える化する ─ Baseのビューとダッシュボード</h1>
+<p class="sdesc">同じデータでも見方を変えると新しい気づきが生まれます。Baseのビュー切り替えとダッシュボードで情報を「見える化」しましょう。</p>
+<div class="smbar">
+<div class="smchip"><span>⏱</span> 60分</div>
+<div class="smchip"><span>🎯</span> ビュー切り替え・ダッシュボード</div>
+<div class="smchip"><span>🔧</span> Base（応用）</div>
+</div></div>
+<div class="cs">
+<div class="ib bg"><div class="ibt">🎯 このセッションのゴール</div><div class="ibc"><ul><li>グリッドビュー以外のビュー（カンバン・ガント・カレンダー）に切り替えられる</li>
+<li>カンバンビューでステータス別の案件進捗を一覧できる</li>
+<li>ガントチャートでスケジュールを可視化できる</li>
+<li>ダッシュボードでデータをグラフ・集計表示できる</li></ul></div></div>
+<div class="scb"><div class="sch">🎬 シナリオ：チーム会議で案件状況を報告する</div><div class="scbb"><div class="scs"><p>マネージャーから「来週のチーム会議で営業案件の状況を報告してほしい。全体の進捗がひと目でわかるようにして」と依頼されました。Session 9で作った営業案件Baseのデータを、ビューとダッシュボードで「見える化」しましょう。</p></div></div></div>
+<h2 class="sec"><span>🔄</span> ビューを切り替える</h2>
+<div class="ib bd"><div class="ibt">📖 Baseの主要ビュー</div><div class="ibc"><ul><li><strong>グリッドビュー</strong> ─ 表形式。データ入力・一覧に最適（デフォルト）</li><li><strong>カンバンビュー</strong> ─ カードをドラッグ＆ドロップ。ステータス管理に最適</li><li><strong>ガントチャート</strong> ─ 横棒スケジュール。プロジェクト管理に最適</li><li><strong>カレンダービュー</strong> ─ 日付ベース。予定・期限管理に最適</li><li><strong>フォームビュー</strong> ─ 入力フォーム。データ収集に最適</li></ul></div></div>
+<div class="ws"><div class="wsh">🖐 ハンズオン：ビューを切り替えて案件を見える化しよう</div><div class="wsb"><div class="wsg"><strong>ゴール：</strong>各ビューの特徴を理解し、目的に応じて切り替えられた状態</div><ol class="sl"><li><strong>カンバンビューに切り替える</strong><div class="ss"><p>ビュー切替アイコン →「カンバン」→ グループ化フィールドを「ステータス」に設定。案件がステータス別にカード表示されます。</p></div></li><li><strong>カンバンでステータスを変更する</strong><div class="ss"><p>「見込み」にあるカードを「提案中」にドラッグ＆ドロップ。データが自動更新されます。</p></div></li><li><strong>ガントチャートに切り替える</strong><div class="ss"><p>ビュー → 「ガント」→ 開始日と終了日のフィールドを設定。スケジュールが横棒で可視化されます。</p></div></li><li><strong>カレンダービューで確認する</strong><div class="ss"><p>ビュー →「カレンダー」→ 日付フィールドを「次回アクション日」に設定。いつ何をするかが一覧できます。</p></div></li></ol></div></div>
+<h2 class="sec"><span>📊</span> ダッシュボードを作成する</h2>
+<div class="ws"><div class="wsh">🖐 ハンズオン：案件ダッシュボードを作ろう</div><div class="wsb"><div class="wsg"><strong>ゴール：</strong>グラフと集計を含むダッシュボードが完成した状態</div><ol class="sl"><li><strong>ダッシュボードを追加する</strong><div class="ss"><p>Base画面の上部タブ「＋」→「ダッシュボード」を選択。</p></div></li><li><strong>ステータス別の円グラフを追加する</strong><div class="ss"><p>「＋ チャートを追加」→ 円グラフ → データソースを案件テーブル → グループ化を「ステータス」に設定。</p></div></li><li><strong>担当者別の金額棒グラフを追加する</strong><div class="ss"><p>「＋ チャートを追加」→ 棒グラフ → グループ化「担当者」→ 集計「金額の合計」に設定。</p></div></li><li><strong>数値サマリーを追加する</strong><div class="ss"><p>「＋ 統計値」→「金額」の合計値を表示。全案件の合計金額がひと目でわかります。</p></div></li></ol></div></div>
+<div class="ib bt"><div class="ibt">💡 ダッシュボードの活用シーン</div><div class="ibc"><ul><li><strong>週次チーム会議</strong>：案件状況の報告に画面共有</li><li><strong>経営層への報告</strong>：売上進捗をグラフで可視化</li><li><strong>日次チェック</strong>：自分のダッシュボードで担当案件の状況確認</li></ul></div></div>
+<div class="ib bs"><div class="ibt">📝 まとめ</div><div class="ibc"><ul class="cl"><li>グリッド・カンバン・ガント・カレンダービューを切り替えられた</li><li>カンバンでドラッグ＆ドロップによるステータス更新ができた</li><li>ダッシュボードでグラフ・集計を作成できた</li><li>目的に応じたビューの選び方を理解した</li></ul></div></div>
+</div></div><div class="pb"></div>
+<div class="container">
+<div class="sh">
+<div class="stag">📘 Session 11 / 12</div>
+<h1 class="stitle">チームの知恵を残す ─ Wikiでナレッジベースを構築</h1>
+<p class="sdesc">「あの手順どこに書いてあったっけ？」「新人に毎回同じ説明をしている…」── チームの知識を体系化して共有するWikiを構築しましょう。</p>
+<div class="smbar">
+<div class="smchip"><span>⏱</span> 60分</div>
+<div class="smchip"><span>🎯</span> Wiki作成・ページ構造・権限設定</div>
+<div class="smchip"><span>🔧</span> Wiki</div>
+</div></div>
+<div class="cs">
+<div class="ib bg"><div class="ibt">🎯 このセッションのゴール</div><div class="ibc"><ul><li>Wikiスペースを作成し、ページ構造を設計できる</li>
+<li>Wikiページにコンテンツを作成・編集できる</li>
+<li>ドキュメント・シート・Baseへのリンクを埋め込める</li>
+<li>Wikiの権限設定で適切なアクセス管理ができる</li>
+<li>検索を使ってWiki内の情報を素早く見つけられる</li></ul></div></div>
+<div class="scb"><div class="sch">🎬 シナリオ：チームのナレッジベースを立ち上げる</div><div class="scbb"><div class="scs"><p>チームに新メンバーが入るたびに同じことを説明しています。業務手順書、FAQ、ツールの使い方、連絡先一覧… これらを1か所にまとめて、誰でもいつでも参照できる「チームWiki」を作りましょう。</p></div></div></div>
+<h2 class="sec"><span>📚</span> Wikiとドキュメントの違い</h2>
+<div class="ib bd"><div class="ibt">📖 Wiki vs ドキュメント</div><div class="ibc"><ul><li><strong>ドキュメント</strong> ─ 個別の文書。企画書・議事録・報告書など「1つのファイル」として使う</li><li><strong>Wiki</strong> ─ 複数のページをツリー構造で体系化したナレッジベース。マニュアル・FAQ・社内ルールなど「継続的に参照する情報」の集約に使う</li></ul><p>ドキュメント＝「書いて提出するもの」、Wiki＝「チームで育てていく知識の図書館」と考えましょう。</p></div></div>
+<h2 class="sec"><span>🏗</span> Wikiスペースを作成する</h2>
+<div class="ws"><div class="wsh">🖐 ハンズオン：チームWikiを構築しよう</div><div class="wsb"><div class="wsg"><strong>ゴール：</strong>ツリー構造のWikiスペースが完成し、ナレッジが体系化された状態</div><ol class="sl"><li><strong>Wikiスペースを作成する</strong><div class="ss"><p>左側ナビゲーション → Wiki →「＋ スペースを作成」→ 名前：「〇〇チーム ナレッジベース（研修用）」</p></div></li><li><strong>ページ構造（ツリー）を設計する</strong><div class="ss"><p>以下の構造でページを作成します：<br>├ 📋 チーム概要<br>├ 📖 業務マニュアル<br>│ ├ 日次業務フロー<br>│ └ 月次業務フロー<br>├ ❓ よくある質問（FAQ）<br>├ 🔧 ツール・システム一覧<br>└ 📞 連絡先リスト</p></div></li><li><strong>ページにコンテンツを作成する</strong><div class="ss"><p>「チーム概要」ページに、チームのミッション・メンバー一覧・主要業務を記載します。ドキュメントと同じ編集方法で記入できます。</p></div></li><li><strong>他のLarkコンテンツを埋め込む</strong><div class="ss"><p>「ツール・システム一覧」ページに、Session 9で作成したBaseのリンクや、Session 5で作成したドキュメントへのリンクを挿入します。「/」→ リンクで埋め込み。</p></div></li><li><strong>権限を設定する</strong><div class="ss"><p>Wiki設定 →「メンバー管理」で、チームメンバーに編集権限を付与。社外や他チームには閲覧のみに設定。</p></div></li></ol></div></div>
+<div class="ib bt"><div class="ibt">💡 良いWikiを育てるコツ</div><div class="ibc"><ul><li><strong>「迷ったらWikiを見て」が合言葉</strong>：チャットで何度も聞かれることはWikiに書く</li><li><strong>定期的に更新する</strong>：月1回「Wiki更新デー」を設けると情報が古くならない</li><li><strong>新メンバーの視点を活かす</strong>：新人が「わかりにくい」と思った箇所は改善のチャンス</li></ul></div></div>
+<div class="ib bs"><div class="ibt">📝 まとめ</div><div class="ibc"><ul class="cl"><li>Wikiスペースを作成し、ページ構造を設計できた</li><li>Wikiページにコンテンツを作成・編集できた</li><li>他のLarkコンテンツ（Base・ドキュメント）へのリンクを埋め込めた</li><li>権限設定で適切なアクセス管理ができた</li></ul></div></div>
+</div></div><div class="pb"></div>
+<div class="container">
+<div class="sh">
+<div class="stag">📘 Session 12 / 12</div>
+<h1 class="stitle">総合演習 ─ 新規プロジェクトをLarkで立ち上げる</h1>
+<p class="sdesc">12時間の集大成。Day 1〜3で学んだすべてのスキルを使って、新規プロジェクトの環境をゼロから構築します。</p>
+<div class="smbar">
+<div class="smchip"><span>⏱</span> 60分</div>
+<div class="smchip"><span>🎯</span> 全機能の総合演習</div>
+<div class="smchip"><span>🔧</span> 全機能</div>
+</div></div>
+<div class="cs">
+<div class="ib bg"><div class="ibt">🎯 このセッションのゴール</div><div class="ibc"><ul><li>Day 1〜3で学んだ全機能を組み合わせて、プロジェクト運営の基盤をLarkで構築できる</li>
+<li>業務シナリオに応じて適切なLark機能を自分で判断して選択・活用できる</li>
+<li>チームメンバーと連携して効率的に作業を進められる</li></ul></div></div>
+<div class="scb"><div class="sch">🎬 シナリオ：新規プロジェクト「顧客満足度向上プログラム」</div><div class="scbb"><div class="scs"><p>あなたのチームに新しいプロジェクトが割り当てられました。顧客満足度の調査から改善施策の実行までを3ヶ月で行うプロジェクトです。チーム4名で、キックオフから運営体制の構築まで、すべてをLarkで完結させてください。</p></div></div></div>
+<h2 class="sec"><span>🏆</span> 総合演習 ─ 6つのミッション</h2>
+<p>以下の6つのミッションを60分以内にチームで分担して完了させてください。どの機能をどう使うかは、自分たちで判断します。</p>
+<div class="ws"><div class="wsh">🖐 ミッション一覧</div><div class="wsb"><div class="wsg"><strong>ゴール：</strong>すべてのミッションを完了し、プロジェクトが始動できる状態</div><ol class="sl"><li><strong>【コミュニケーション基盤】プロジェクト用チャットグループを構築する</strong><div class="ss"><p>目的別に必要なグループチャットを作成し、初期設定を完了させてください。グループの説明文・ピン留めメッセージも設定すること。</p></div></li><li><strong>【スケジュール管理】3ヶ月分のマイルストーンをカレンダーに登録する</strong><div class="ss"><p>プロジェクトの主要マイルストーン（キックオフ、中間レビュー、最終報告など）をカレンダーに登録。ビデオ会議リンク付き。</p></div></li><li><strong>【計画立案】プロジェクト計画書をドキュメントで作成する</strong><div class="ss"><p>目的・スコープ・体制・スケジュール・予算の構成で企画書を共同編集。コメントでレビュー。</p></div></li><li><strong>【データ管理】顧客フィードバック管理Baseを構築する</strong><div class="ss"><p>顧客名・カテゴリ・優先度・ステータス・担当者のフィールドを設計。カンバンビューとダッシュボード付き。</p></div></li><li><strong>【予算管理】予算管理シートを作成する</strong><div class="ss"><p>費目別の予算・実績管理表を関数付きで作成。条件付き書式で予算超過を可視化。</p></div></li><li><strong>【ナレッジ基盤】プロジェクトWikiを構築する</strong><div class="ss"><p>プロジェクト概要・業務手順・ツール一覧・FAQ・連絡先のツリー構造でWikiを作成。ドキュメント・Base・シートへのリンクを集約。</p></div></li></ol></div></div>
+
+<div class="ib bsc"><div class="ibt">📊 演習後の振り返りチェックリスト</div><div class="ibc"><ul class="cl">
+<li>チャットグループは目的に応じた命名・説明文で作成されているか</li>
+<li>カレンダーには適切なマイルストーンが登録されているか</li>
+<li>ドキュメントは構造化され、チームでレビューされているか</li>
+<li>Baseは適切なフィールドタイプで設計され、ビュー・ダッシュボードがあるか</li>
+<li>シートには関数・条件付き書式が設定されているか</li>
+<li>Wikiは体系的なツリー構造で、各コンテンツへのリンクが集約されているか</li>
+<li>すべてのコンテンツは適切な権限で共有されているか</li></ul></div></div>
+
+<div class="daycomp"><div class="ibt" style="color:var(--accent);font-size:18px;">🎉 全12セッション完了！おめでとうございます！</div><div class="ibc">
+<p>3日間・12時間のLarkオンボーディング研修を完了しました。</p>
+<ul>
+<li>✅ <strong>Day 1</strong>：Larkの基本操作と日常コミュニケーション（メッセージ・カレンダー・タスク・ビデオ会議）</li>
+<li>✅ <strong>Day 2</strong>：チームでの共同作業（ドキュメント・シート・議事録・複合演習）</li>
+<li>✅ <strong>Day 3</strong>：情報管理と仕組みづくり（Base・Wiki・総合演習）</li>
+</ul>
+<p>ここからが本当のスタートです。明日からの業務で、学んだスキルを1つずつ実践していきましょう。</p>
+</div></div>
+
+<h2 class="sec"><span>🔄</span> 研修後のステップアップ</h2>
+<div class="ib bn"><div class="ibt">📈 これからの学習ロードマップ</div><div class="ibc"><ul>
+<li><strong>今日〜1週間</strong>：研修で学んだ基本操作を日常業務で実践する。わからないことがあれば、まずLark内の検索（Ctrl+K）で探す</li>
+<li><strong>1週間〜1ヶ月</strong>：チームのルール・運用を整える。グループチャットの使い分け、ドキュメントの命名規則、Baseの活用範囲を決める</li>
+<li><strong>1ヶ月〜3ヶ月</strong>：応用機能にチャレンジ。Baseのオートメーション、承認ワークフロー、テンプレート活用など</li>
+<li><strong>3ヶ月以降</strong>：外部連携・自動化。AnyCrossを使った外部サービス連携、Webhookによる通知自動化など</li>
+</ul></div></div>
+
+<div class="ib bd"><div class="ibt">📖 困ったときの参考リソース</div><div class="ibc"><ul>
+<li><strong>Larkヘルプセンター</strong>：https://www.larksuite.com/hc/ja-JP/ ─ 公式マニュアル・操作ガイド</li>
+<li><strong>Larkラーニングセンター</strong>：https://www.larksuite.com/hc/ja-JP/academy/watch/80000 ─ 動画チュートリアル</li>
+<li><strong>社内Wiki</strong>：研修で作成したチームWikiを活用し、チーム独自のノウハウを蓄積していきましょう</li>
+</ul></div></div>
+
+</div></div>
+
+<div style="background:var(--bg-section);padding:40px 24px;text-align:center;color:var(--text-secondary);font-size:13px;margin-top:60px;">
+<p>Lark オンボーディング研修 ─ 12時間完全カリキュラム</p>
+<p>業務シナリオで学ぶ、今日から使えるオールインワンワークスペース</p>
+</div>
+</body></html>
